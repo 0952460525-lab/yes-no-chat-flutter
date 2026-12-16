@@ -1,17 +1,13 @@
-# yes_no_app
+# Yes No App - Estado con Provider y Consumo de API con Dio
 
-A new Flutter project.
+Aplicación desarrollada en Flutter que implementa gestión de estado reactiva mediante **Provider** y consumo de servicios externos HTTP utilizando **Dio** contra la API pública [yesno.wtf](https://yesno.wtf/api).
 
-## Getting Started
+## Funcionamiento de la Arquitectura
 
-This project is a starting point for a Flutter application.
+1. **Interacción Pantalla ↔ Provider (`ChangeNotifier`):**
+   - `ChatProvider` centraliza el estado de la aplicación (`messageList` y el control del scroll).
+   - La interfaz (`ChatScreen`) utiliza `context.watch<ChatProvider>()` para escuchar cambios en el estado y redibujarse automáticamente cada vez que el provider emite `notifyListeners()`.
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+2. **Consumo de API Externa con Dio:**
+   - Al detectar una pregunta terminada en `?`, el provider solicita una respuesta mediante `Dio` a `https://yesno.wtf/api`.
+   - El modelo `YesNoModel` transforma la respuesta JSON en una entidad `Message` limpia para renderizar la respuesta (`Sí`, `No`, `Quizás`) junto con su GIF animado.
